@@ -1,0 +1,16 @@
+﻿services:
+  caresay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_PUBLIC_BASE_URL: ${VITE_PUBLIC_BASE_URL:-}
+    container_name: caresay-round2
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - PUBLIC_BASE_URL=${PUBLIC_BASE_URL:-}
+    restart: unless-stopped
